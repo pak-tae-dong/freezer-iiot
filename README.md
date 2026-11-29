@@ -38,7 +38,7 @@ flowchart LR
 |---|---|---|
 | On/off band | Swept the hysteresis band from 0.5 to 5 K in a lumped thermal model (`band_sweep.py`) | Chose 2.5 K: 13 compressor starts per 12 h vs. 63 at 0.5 K. Run time is ~48% at every band, so the band trades compressor wear for temperature swing, not energy. |
 | PI control | Compared on/off with PI, with and without anti-windup (`pid_sim.py`) | Without clamping, integrator windup drove the cabinet to −45.6 °C against a −18 °C setpoint; with clamping it settles at −18.0 °C. The PLC still uses on/off: with a fixed-speed compressor, PI would only switch it more often. |
-| Frost indicator | Simulated frost build-up on the evaporator coil (`ice_sim.py`) | Temperature hides frost because the controller compensates by running longer. Duty cycle over 4 h windows crosses a proposed 80% alarm at ~20 h; temperature leaves the band only at ~43 h, about a day later. |
+| Frost indicator | Simulated frost build-up on the evaporator coil (`ice_sim.py`) | Temperature hides frost because the controller compensates by running longer. Duty cycle over 4 h windows first exceeds a proposed 80% alarm in the 24–28 h window; temperature leaves the band only at ~43 h, about 15 h later. |
 | PLC control | Ladder logic on a real CP1L (`freezer_iot_Ladder.cxp`) | On/off control, 3-minute anti-short-cycle delay, communication watchdog, fail-safe fallback cooling. |
 | Data pipeline | FINS/TCP client written from raw sockets (`fins.py`), edge collector to MQTT, Grafana dashboard | Live dashboard of temperatures, compressor state, heartbeats and link status. |
 
