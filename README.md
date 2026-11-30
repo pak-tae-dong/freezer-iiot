@@ -8,6 +8,8 @@ The project goes from problem to running system: model the freezer, choose the c
 
 ![Grafana dashboard during closed-loop operation on the real PLC](docs/img/grafana.png)
 
+▶️ **Demo videos (3 clips on the real PLC):** [YouTube playlist](https://www.youtube.com/playlist?list=PLcMWP7gtwyDs). Details in [Demo videos](#demo-videos).
+
 ## Architecture
 
 ```mermaid
@@ -61,6 +63,16 @@ On the real CP1L:
 | Start `edge.py` | 8 MQTT topics published with `q = good` | ✅ |
 
 With `fake_plc.py` (simplified on/off logic, no anti-short-cycle) and time × 60: duty on the dashboard ≈ 48%, matching the hand calculation.
+
+## Demo videos
+
+Recorded on the real CP1L. Playlist: https://www.youtube.com/playlist?list=PLcMWP7gtwyDs
+
+| # | Scenario | What to watch for |
+|---|---|---|
+| 1 | [Normal operation](https://www.youtube.com/watch?v=XzRw_EjJNC8) (3:41) | Compressor switches on by itself at −16.8 °C and the T_box curve turns down. |
+| 2 | [PLC in PROGRAM mode → stale](https://www.youtube.com/watch?v=ySGTIs_7fuw) (2:12) | PLC heartbeat freezes at 8349 while the sim heartbeat keeps counting; `edge.py` flags the data `stale` and the quality bar turns red. |
+| 3 | [Sim stopped → COMM FAULT + fallback](https://www.youtube.com/watch?v=bCnuC2z5cIc) (5:54) | The ladder watchdog sets `comm_fault`, the compressor runs the 12/8 min fallback cycle, and the link returns to OK when `sim.py` restarts. |
 
 ## Register map (CP1L DM area)
 
