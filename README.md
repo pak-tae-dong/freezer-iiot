@@ -98,6 +98,9 @@ MQTT payload on `lab/freezer1/<metric>`:
 ## Design decisions
 
 - **FINS/TCP, not Modbus TCP**: the CP1L has no built-in Ethernet. The CP1W-CIF41 board supports FINS/TCP, while Modbus TCP would need an extra adapter. The protocol code is isolated in `fins.py`, so switching to Modbus TCP later only changes that layer.
+
+  <img src="docs/img/cif41.jpg" alt="CP1W-CIF41 Ver.2.0 Ethernet option board mounted on the CP1L" width="360">
+
 - **PLC as server, two separate clients**: `sim.py` and `edge.py` each hold their own connection, so the monitoring side can fail without touching control.
 - **Grafana reads MQTT directly**: good for a live view, but there is no history yet (see next steps).
 
