@@ -118,7 +118,6 @@ MQTT payload on `lab/freezer1/<metric>`:
 | `fake_plc.py`, `client_test.py` | Fake FINS server and test client, to run everything without hardware |
 | `freezer_dashboard.json` | Grafana dashboard export |
 | `docker-compose.yml`, `mosquitto/` | Mosquitto broker |
-| `CABLE_DAY.md` | Bring-up checklist for the real PLC (in Thai) |
 
 ## Running it
 
